@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pahina | Cup of Joe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #fdfaf3;
+            --ink: #2c2a27;
+            --accent: #8b5e3c;
+            --line: #e3dec9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #d1ccc0;
+            font-family: 'EB Garamond', serif;
+            color: var(--ink);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .page {
+            background-color: var(--paper);
+            width: 100%;
+            max-width: 700px;
+            min-height: 100vh;
+            padding: 80px 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            background-image: linear-gradient(var(--line) 1px, transparent 1px);
+            background-size: 100% 2.8rem;
+            line-height: 2.8rem;
+            overflow: hidden;
+        }
+
+        /* The Red Margin Line */
+        .page::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 45px;
+            width: 1px; height: 100%;
+            background-color: #ffadad;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        /* FIXED TITLE ANIMATION */
+        .song-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: var(--accent);
+            margin: 0 auto;
+            display: block;
+            width: 0; 
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid var(--accent);
+            /* Animates width to show exactly 6 characters */
+            animation: 
+                typing 2s steps(6) forwards,
+                blink 0.8s step-end infinite alternate;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 6.5ch; } /* Matches the length of 'Pahina' */
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .artist-sub {
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+            animation-delay: 2.5s;
+        }
+
+        /* Lyric Block Animations */
+        .lyric-block {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1.5s ease-out forwards;
+            margin-bottom: 3rem;
+            white-space: pre-wrap;
+        }
+
+        .chorus {
+            color: var(--accent);
+            font-weight: 700;
+            padding-left: 20px;
+            border-left: 2px solid var(--accent);
+        }
+
+        .highlight {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.4rem;
+            display: block;
+            line-height: 1.2;
+            margin: 10px 0;
+        }
+
+        /* TIMING DELAYS */
+        .d1 { animation-delay: 4s; }
+        .d2 { animation-delay: 6s; }
+        .d3 { animation-delay: 7s; }
+        .d4 { animation-delay: 8s; }
+        .d5 { animation-delay: 9s; }
+        .d6 { animation-delay: 10s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 0.6; }
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 28s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <header>
+            <span class="song-title">Pahina</span>
+            <p class="artist-sub">Cup of Joe</p>
+        </header>
+
+        <div class="lyrics-content">
+            <div class="lyric-block d1">'Di na makausad 'di malinawan
+'Di na mabura ang iyong mga larawan
+'Di alam kung sa'n tutungo ang mga hakbang patalikod naghihingalo</div>
+
+            <div class="lyric-block d2">Ang lapis na ginamit sa kuwento nating naudlot
+Bawat buklat ng aklat binabalikan
+Mga liham na ang laman ligayang dala
+Ikaw lang ang may akda</div>
+
+            <div class="lyric-block chorus d3">Sa lahat ng pahinang sinulat ng tadhana'y
+<span class="highlight">Ikaw at ikaw at ikaw pa rin</span>
+Ang yugtong paulit-ulit kong babalik-balikan
+Sigaw ay sigaw ay ikaw pa rin</div>
+
+            <div class="lyric-block d4">Patuloy kong panghahawakan ang 'yong mga salitang
+Hindi na nakikita sa tingin ng 'yong mga mata
+Ngunit kung sarado na ang puso sa nadarama
+Puwede bang isipin mo kung bakit tayo nagsimula</div>
+
+            <div class="lyric-block d5">Ating katotohana'y naging isang nobelang
+Winakasan ng pagdududang 'di na nalabanan
+Nais na maramdaman muli kung pa'no isulat ang pangalan mo
+Ngunit bawat letra'y mahirap nang iguhit</div>
+
+            <div class="lyric-block chorus d6">Simula sa wakas na 'di matuklasan
+Pabalik kung saan 'di na natagpuan
+Ang mga matang nakatanaw sa umpisa
+<span class="highlight">Ng yugtong 'di na sana naisulat pa</span></div>
+        </div>
+
+        <footer>— Wakas —</footer>
+    </div>
+
+</body>
+</html>
